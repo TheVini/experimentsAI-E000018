@@ -1,0 +1,17 @@
+[project]
+name = "e018-deep-reservoir-vs-rnn"
+version = "0.1.0"
+description = "ExperimentsAI E000018: deep reservoir computing vs trained GRU on sequence prediction tasks"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

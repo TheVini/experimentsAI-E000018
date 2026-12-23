@@ -1,0 +1,17 @@
+{
+ "task": "mackey_glass",
+ "arm": "esn",
+ "seed": 9,
+ "data_seed": 109,
+ "cfg": {
+  "rho": 1.0086032920746948,
+  "in_scale": 0.2046624214375569,
+  "leak": 0.527136079446394,
+  "ridge": 2.711393514347871e-07
+ },
+ "val_nrmse": 0.015351637029734926,
+ "test_nrmse": 0.017536067514256227,
+ "train_seconds": 1.6248962580002626,
+ "params": 301,
+ "diverged": false
+}

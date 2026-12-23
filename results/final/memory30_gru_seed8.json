@@ -1,0 +1,16 @@
+{
+ "task": "memory30",
+ "arm": "gru",
+ "seed": 8,
+ "data_seed": 108,
+ "cfg": {
+  "lr": 0.0021516508318004546,
+  "weight_decay": 1.1255915857525503e-05,
+  "clip": 0.4114304666149303
+ },
+ "val_nrmse": 0.8689148684097668,
+ "test_nrmse": 0.8543205850554552,
+ "train_seconds": 38.642204178999236,
+ "params": 12929,
+ "diverged": false
+}

@@ -1,0 +1,28 @@
+# E000018-r2. Equal number of trials per (task, arm): 12 random-search trials with INDEPENDENT draws (own random stream per task and arm); each
+# trial run with 3 tuning seeds (initialization) on the tuning sequence (version 1's fixed sequence) and scored by the mean validation nRMSE.
+# Final runs: every seed also generates a NEW sequence (data seed = final_data_seed_base + seed). The arms tune 4, 5 and 3 hyperparameters (flagged).
+sampler_seed: 20261223
+n_trials: 12
+tune_seeds: [1000, 1001, 1002]   # initialization seeds used for tuning
+final_data_seed_base: 100
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # initialization seeds (data are fixed per task)
+gru_steps: 1500
+gru_batch: 32
+gru_window: 100
+ranges:
+  rho:         {dist: uniform,    low: 0.3,    high: 1.4}
+  in_scale:    {dist: loguniform, low: 0.05,   high: 2.0}
+  leak:        {dist: loguniform, low: 0.1,    high: 1.0}
+  ridge:       {dist: loguniform, low: 1.0e-9, high: 1.0e-1}
+  inter_scale: {dist: loguniform, low: 0.1,    high: 2.0}
+  lr:          {dist: loguniform, low: 1.0e-3, high: 3.0e-2}
+  weight_decay: {dist: loguniform, low: 1.0e-6, high: 1.0e-1}
+  clip:        {dist: loguniform, low: 0.1,    high: 10.0}
+hyper:                      # hyperparameters per arm, taken from quantile draws 1..n
+  esn:  [rho, in_scale, leak, ridge]
+  desn: [rho, in_scale, leak, ridge, inter_scale]
+  gru:  [lr, weight_decay, clip]
+arms:
+  esn:  "single leaky reservoir, 300 units, ridge readout (shallow baseline)"
+  desn: "deep reservoir, 3 stacked leaky reservoirs of 100 units (300 total), ridge readout on all layers (main treatment)"
+  gru:  "trained GRU, hidden 64, linear head, AdamW 1500 steps, windows of 100 (trained baseline)"

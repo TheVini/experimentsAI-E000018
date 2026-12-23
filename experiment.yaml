@@ -1,0 +1,151 @@
+id: E000018-r2
+title: Deep reservoir computing vs trained GRU on sequence prediction tasks (revised version r2)
+slug: deep-reservoir-vs-rnn
+status: concluded
+derived_from: E000018
+techniques:
+- reservoir computing
+- deep echo state network
+- GRU
+references:
+- title: Gallicchio et al. Comparison between DeepESNs and gated RNNs on multivariate time-series prediction (arXiv:1812.11527)
+  url: https://arxiv.org/abs/1812.11527
+  reason: deep ESN vs GRU/LSTM
+- title: Bacciu et al. Benchmarking Reservoir and Recurrent Neural Networks for Human State and Activity Recognition
+  url: https://zenodo.org/record/5248622
+  reason: benchmark
+- title: Del Ser et al. Deep Echo State Networks for traffic forecasting (arXiv:2004.08170)
+  url: https://arxiv.org/abs/2004.08170
+  reason: deep ESN application
+fields:
+- sequence modeling
+- time-series prediction
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: the 3-layer deep ESN differs from the trained GRU and from the single-layer
+    ESN by at least 10% in test nRMSE on each of the four tasks (v1: deep ESN better than the GRU on Mackey-Glass, GRU better
+    on NARMA-10 and Lorenz).'
+  h0: A ratio outside [0.909, 1.10] is rejected only if TOST at alpha 0.05 shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: 260fe65
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- reservoir computing
+- deep echo state network
+- GRU
+- negative results
+- reproducibility
+revision_of:
+  experiment: E000018
+  reason: One fixed sequence per task and a small GRU budget (1 500 steps); the 10 seeds vary only the initialization, so
+    the intervals say nothing about other sequences.
+pros:
+- Deep reservoir still beats the single reservoir on Mackey-Glass (nRMSE ratio 0.39, Holm p = 0.012)
+- Fits in 1-2.5 s with 301 trained parameters, against about 38-41 s for the GRU on the shared GPU
+- Intervals now include variation over sequences, so the GRU wins on NARMA-10 and Lorenz are better supported
+cons:
+- 'v1''s Mackey-Glass advantage over the GRU (0.60) is not reproduced: 0.87, CI [0.53, 1.43], inconclusive'
+- Depth gain on Lorenz (v1 0.82) shrinks to 0.93 (Holm p = 0.076) and the NARMA-10 effect disappears
+- Memory-30 stays uninformative, and 3 of 120 final runs diverged on NARMA-10
+- Synthetic tasks only; the arms tune 4, 5 and 3 hyperparameters and the GRU has a small budget
+potential_benefits: 'Shows that a deep-reservoir advantage measured on one fixed sequence per task overstates it: with a new
+  sequence per seed it mostly vanishes, while the GRU''s advantage on NARMA-10 and Lorenz stays'
+conclusion: 'With a newly generated sequence for every final seed, independent tuning draws and three tuning seeds (four synthetic
+  tasks, a 3 x 100-unit deep reservoir, a 300-unit single reservoir and a hidden-64 GRU trained for 1 500 steps), version
+  1 is not replicated: 4 of 8 verdicts agree. The trained GRU is still better than the deep reservoir on NARMA-10 (nRMSE ratio
+  4.10) and Lorenz (3.58) and the deep reservoir is still better than the single reservoir on Mackey-Glass (0.39), but the
+  deep reservoir''s Mackey-Glass advantage over the GRU (v1 0.60) is now inconclusive (0.87, CI [0.53, 1.43]) and the depth
+  gains on Lorenz and NARMA-10 are no longer shown'
+abstract: 'Version 1 found a 3 x 100-unit deep echo state network better than a trained GRU on Mackey-Glass prediction (nRMSE
+  ratio 0.60) and worse on NARMA-10 and Lorenz, using one fixed sequence per task. We repeat it with a newly generated sequence
+  for each of the 10 final seeds, independent tuning draws per arm and three tuning seeds. The GRU is still better on NARMA-10
+  (ratio 4.10, 95% CI [2.17, 7.73]) and Lorenz (3.58 [2.49, 5.14]), but the Mackey-Glass advantage of the deep reservoir becomes
+  inconclusive (0.87 [0.53, 1.43]); against the single reservoir, depth still helps on Mackey-Glass (0.39 [0.24, 0.66]) and
+  is no longer shown on Lorenz (0.93, Holm p = 0.076) or NARMA-10 (0.98). Version 1 is not replicated: 4 of 8 verdicts agree.'
+concluded_on: '2026-12-23'
+findings:
+- id: F-084
+  kind: mixed
+  statement: With a new sequence per final seed, independent tuning draws and 3 tuning seeds, the trained GRU (hidden 64,
+    1 500 steps) is better than the 3 x 100 deep ESN on NARMA-10 (nRMSE ratio 4.10, 95% CI [2.17, 7.73], Holm p = 0.0033)
+    and Lorenz (3.58 [2.49, 5.14], Holm p = 0.0002), as in version 1 (3.63 and 2.74); 10 seeds.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-085
+  kind: negative
+  statement: 'The deep ESN''s advantage over the trained GRU on Mackey-Glass does not replicate: ratio 0.87 (95% CI [0.53,
+    1.43], Holm p = 1.0, TOST p = 0.58), inconclusive, against 0.60 [0.54, 0.67] in version 1; memory-30 stays uninformative
+    (ratio 0.96, TOST p = 0.091); revises F-046.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-046
+- id: F-086
+  kind: mixed
+  statement: 'Deep (3 x 100) against single (1 x 300) reservoir with a new sequence per seed: deep better on Mackey-Glass
+    (ratio 0.39 [0.24, 0.66], Holm p = 0.012; v1 0.37); no longer shown on Lorenz (0.93 [0.88, 0.98], Holm p = 0.076; v1 0.82)
+    or NARMA-10 (0.98 [0.75, 1.29]; v1 1.14); equivalent on memory-30; revises F-047.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-047
+ers:
+  conclusion:
+    date: '2026-12-23'
+    N: 1.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 2.5
+    justification:
+      N: Deep ESN against gated RNN comparisons exist, including on Mackey-Glass and Lorenz-63 (Gallicchio et al. arXiv:1812.11527;
+        a comparative study of gated RNNs and reservoirs on chaotic series; a 2025 deep residual ESN paper); none found with
+        a new sequence per seed and equal tuning (2026-12-23, snippet-level, absence not proven). This is also a revision
+        of our own E000018.
+      E: 10 seeds per arm and task, each on its own generated sequence, 12 independent trials with 3 tuning seeds, Holm over
+        8 and TOST. Two effects are large and supported (GRU better on NARMA-10, ratio 4.10 with CI [2.17, 7.73], and on Lorenz,
+        3.58 with CI [2.49, 5.14]) and one depth effect is supported (Mackey-Glass 0.39), but 4 of 8 verdicts are inconclusive,
+        4 of 8 agree with v1, 3 of 120 final runs diverged and the tasks are synthetic.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 260fe65), generators deterministic from
+        seeds, no download, about 2.2 h on one consumer GPU shared with other jobs; not run from a clean clone, GRU not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and
+        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable.'
+      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU are well established.
+    search_queries:
+    - deep echo state network versus GRU NARMA Mackey-Glass Lorenz forecasting equal tuning budget
+    - reservoir computing replication study multiple generated sequences gated recurrent network baseline training budget
+  last_commit:
+    date: '2026-12-23'
+    N: 1.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 2.5
+    justification:
+      N: Deep ESN against gated RNN comparisons exist, including on Mackey-Glass and Lorenz-63 (Gallicchio et al. arXiv:1812.11527;
+        a comparative study of gated RNNs and reservoirs on chaotic series; a 2025 deep residual ESN paper); none found with
+        a new sequence per seed and equal tuning (2026-12-23, snippet-level, absence not proven). This is also a revision
+        of our own E000018.
+      E: 10 seeds per arm and task, each on its own generated sequence, 12 independent trials with 3 tuning seeds, Holm over
+        8 and TOST. Two effects are large and supported (GRU better on NARMA-10, ratio 4.10 with CI [2.17, 7.73], and on Lorenz,
+        3.58 with CI [2.49, 5.14]) and one depth effect is supported (Mackey-Glass 0.39), but 4 of 8 verdicts are inconclusive,
+        4 of 8 agree with v1, 3 of 120 final runs diverged and the tasks are synthetic.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 260fe65), generators deterministic from
+        seeds, no download, about 2.2 h on one consumer GPU shared with other jobs; not run from a clean clone, GRU not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and
+        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable.'
+      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU are well established.
+    search_queries:
+    - deep echo state network versus GRU NARMA Mackey-Glass Lorenz forecasting equal tuning budget
+    - reservoir computing replication study multiple generated sequences gated recurrent network baseline training budget

@@ -1,0 +1,18 @@
+{
+ "task": "mackey_glass",
+ "arm": "desn",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "rho": 1.3013669759180748,
+  "in_scale": 0.6590615590517923,
+  "leak": 0.5177951938711705,
+  "ridge": 2.0888972978979088e-08,
+  "inter_scale": 0.26334487702760584
+ },
+ "val_nrmse": 0.024139350097224913,
+ "test_nrmse": 0.035908315658578695,
+ "train_seconds": 0.7524609300007796,
+ "params": 301,
+ "diverged": false
+}

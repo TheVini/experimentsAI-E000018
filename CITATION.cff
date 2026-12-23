@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000018-r2: Deep reservoir computing vs trained GRU on sequence prediction tasks (revised version r2)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Version 1 found a 3 x 100-unit deep echo state network better than a trained GRU on Mackey-Glass prediction (nRMSE ratio 0.60) and worse on NARMA-10 and Lorenz, using one fixed sequence per task. We repeat it with a newly generated sequence for each of the 10 final seeds, independent tuning draws per arm and three tuning seeds. The GRU is still better on NARMA-10 (ratio 4.10, 95% CI [2.17, 7.73]) and Lorenz (3.58 [2.49, 5.14]), but the Mackey-Glass advantage of the deep reservoir becomes inconclusive (0.87 [0.53, 1.43]); against the single reservoir, depth still helps on Mackey-Glass (0.39 [0.24, 0.66]) and is no longer shown on Lorenz (0.93, Holm p = 0.076) or NARMA-10 (0.98). Version 1 is not replicated: 4 of 8 verdicts agree."
+keywords:
+  - "reservoir computing"
+  - "deep echo state network"
+  - "GRU"
+  - "negative results"
+  - "reproducibility"

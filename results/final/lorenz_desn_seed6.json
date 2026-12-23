@@ -1,0 +1,18 @@
+{
+ "task": "lorenz",
+ "arm": "desn",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "rho": 1.0601885192195946,
+  "in_scale": 0.2978481074893529,
+  "leak": 0.5110561099025351,
+  "ridge": 1.7755041129064644e-05,
+  "inter_scale": 1.335855784906954
+ },
+ "val_nrmse": 0.4154425304973762,
+ "test_nrmse": 0.4106070979626965,
+ "train_seconds": 1.252615164999952,
+ "params": 301,
+ "diverged": false
+}

@@ -1,0 +1,18 @@
+{
+ "task": "narma10",
+ "arm": "desn",
+ "seed": 7,
+ "data_seed": 107,
+ "cfg": {
+  "rho": 0.9991975439977585,
+  "in_scale": 0.10254354245476696,
+  "leak": 0.8270860162918197,
+  "ridge": 0.08979343756135501,
+  "inter_scale": 0.15545885229494016
+ },
+ "val_nrmse": 1.0,
+ "test_nrmse": 1.0,
+ "train_seconds": 0.8465678829998069,
+ "params": 301,
+ "diverged": true
+}

@@ -1,0 +1,17 @@
+{
+ "task": "narma10",
+ "arm": "esn",
+ "seed": 7,
+ "data_seed": 107,
+ "cfg": {
+  "rho": 0.6999811391942743,
+  "in_scale": 0.13835673986960417,
+  "leak": 0.7790749113245945,
+  "ridge": 4.436057334287937e-09
+ },
+ "val_nrmse": 1.0,
+ "test_nrmse": 1.0,
+ "train_seconds": 1.8640738989997772,
+ "params": 301,
+ "diverged": true
+}
