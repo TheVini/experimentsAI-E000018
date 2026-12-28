@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | sequence modeling, time-series prediction |
 | Relevance at conclusion | 2.18N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
 | Relevance at last commit | 2.18N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
-| DOI (Zenodo) | [10.5281/zenodo.25579584](https://doi.org/10.5281/zenodo.25579584) (all versions); v1.0.0: [10.5281/zenodo.25579585](https://doi.org/10.5281/zenodo.25579585) |
+| DOI (Zenodo) | [10.5281/zenodo.25579584](https://doi.org/10.5281/zenodo.25579584) (all versions); v1.0.1: [10.5281/zenodo.25701646](https://doi.org/10.5281/zenodo.25701646); v1.0.0: [10.5281/zenodo.25579585](https://doi.org/10.5281/zenodo.25579585) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000018](https://huggingface.co/datasets/Vigomba/experimentsAI-E000018) |
 <!-- END:index-row -->
 
