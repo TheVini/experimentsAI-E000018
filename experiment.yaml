@@ -45,6 +45,8 @@ revision_of:
   experiment: E000018
   reason: One fixed sequence per task and a small GRU budget (1 500 steps); the 10 seeds vary only the initialization, so
     the intervals say nothing about other sequences.
+  verdict: not replicated
+  verdict_detail: 4 of 8 verdicts agree
 pros:
 - Deep reservoir still beats the single reservoir on Mackey-Glass (nRMSE ratio 0.39, Holm p = 0.012)
 - Fits in 1-2.5 s with 301 trained parameters, against about 38-41 s for the GRU on the shared GPU
@@ -103,7 +105,7 @@ ers:
     E: 3.5
     R: 3.0
     trl: 3
-    A: 2.0
+    A: 1.5
     C: 2.5
     justification:
       N: Deep ESN against gated RNN comparisons exist, including on Mackey-Glass and Lorenz-63 (Gallicchio et al. arXiv:1812.11527;
@@ -118,18 +120,22 @@ ers:
         seeds, no download, about 2.2 h on one consumer GPU shared with other jobs; not run from a clean clone, GRU not bit-deterministic.
       T: 'TRL 3: experimental proof of concept.'
       A: 'Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and
-        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable.'
-      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU are well established.
+        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable. Re-scored on 2026-12-27 from 2.0
+        to 1.5: version 1 is not replicated and the message is limited to small synthetic sequence tasks, with the deep reservoir''s
+        lead on Mackey-Glass not reliable, so the guidance is narrower than in version 1.'
+      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU
+        are well established.
     search_queries:
     - deep echo state network versus GRU NARMA Mackey-Glass Lorenz forecasting equal tuning budget
     - reservoir computing replication study multiple generated sequences gated recurrent network baseline training budget
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-23'
     N: 1.0
     E: 3.5
     R: 3.0
     trl: 3
-    A: 2.0
+    A: 1.5
     C: 2.5
     justification:
       N: Deep ESN against gated RNN comparisons exist, including on Mackey-Glass and Lorenz-63 (Gallicchio et al. arXiv:1812.11527;
@@ -144,8 +150,12 @@ ers:
         seeds, no download, about 2.2 h on one consumer GPU shared with other jobs; not run from a clean clone, GRU not bit-deterministic.
       T: 'TRL 3: experimental proof of concept.'
       A: 'Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and
-        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable.'
-      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU are well established.
+        Lorenz, and the deep reservoir''s lead on Mackey-Glass over a GRU is not reliable. Re-scored on 2026-12-27 from 2.0
+        to 1.5: version 1 is not replicated and the message is limited to small synthetic sequence tasks, with the deep reservoir''s
+        lead on Mackey-Glass not reliable, so the guidance is narrower than in version 1.'
+      C: Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU
+        are well established.
     search_queries:
     - deep echo state network versus GRU NARMA Mackey-Glass Lorenz forecasting equal tuning budget
     - reservoir computing replication study multiple generated sequences gated recurrent network baseline training budget
+    rescored_on: '2026-12-27'

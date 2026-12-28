@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | With a newly generated sequence for every final seed, independent tuning draws and three tuning seeds (four synthetic tasks, a 3 x 100-unit deep reservoir, a 300-unit single reservoir and a hidden-64 GRU trained for 1 500 steps), version 1 is not replicated: 4 of 8 verdicts agree. The trained GRU is still better than the deep reservoir on NARMA-10 (nRMSE ratio 4.10) and Lorenz (3.58) and the deep reservoir is still better than the single reservoir on Mackey-Glass (0.39), but the deep reservoir's Mackey-Glass advantage over the GRU (v1 0.60) is now inconclusive (0.87, CI [0.53, 1.43]) and the depth gains on Lorenz and NARMA-10 are no longer shown |
 | Concluded on | 2026-12-23 |
 | Fields that may benefit | sequence modeling, time-series prediction |
-| Relevance at conclusion | 2.25 |
-| Relevance at last commit | 2.25 |
+| Relevance at conclusion | 2.18N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
+| Relevance at last commit | 2.18N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
 | DOI (Zenodo) | [10.5281/zenodo.25579584](https://doi.org/10.5281/zenodo.25579584) (all versions); v1.0.0: [10.5281/zenodo.25579585](https://doi.org/10.5281/zenodo.25579585) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000018](https://huggingface.co/datasets/Vigomba/experimentsAI-E000018) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.25 · ERS at last commit: 2.25 · Total processing time: 02:11:19 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000018, whose results stay unchanged as version 1 · Plan pre-registered by commit `260fe65` (pushed to `origin/exp/E000018-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.25 to 2.18 (A 2.0 to 1.5). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.18 · ERS at last commit: 2.18 · Total processing time: 02:11:19 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000018, whose results stay unchanged as version 1 · Plan pre-registered by commit `260fe65` (pushed to `origin/exp/E000018-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -143,7 +145,7 @@ Confirmatory comparisons (ratio of nRMSE = `desn` / baseline, geometric; Welch t
 
 ## 5. Relevance score
 
-Both dates: 2026-12-23. ERS = **2.25** (N 1.0, E 3.5, R 3.0, TRL 3 -> T 1.25, A 2.0, C 2.5).
+Both dates: 2026-12-23. ERS = **2.18** (N 1.0, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.5). Re-scored on 2026-12-27 (was 2.25): A applicability 2.0 to 1.5.
 
 | Criterion | Score | Justification |
 |---|---|---|
@@ -151,7 +153,7 @@ Both dates: 2026-12-23. ERS = **2.25** (N 1.0, E 3.5, R 3.0, TRL 3 -> T 1.25, A 
 | E evidence | 3.5 | 10 seeds per arm and task, each on its own generated sequence, 12 independent trials with 3 tuning seeds, Holm over 8 and TOST. Two effects are large and supported (GRU better on NARMA-10, ratio 4.10 with CI [2.17, 7.73], and on Lorenz, 3.58 with CI [2.49, 5.14]) and one depth effect is supported (Mackey-Glass 0.39), but 4 of 8 verdicts are inconclusive, 4 of 8 agree with v1, 3 of 120 final runs diverged and the tasks are synthetic. |
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit 260fe65), generators deterministic from seeds, no download, about 2.2 h on one consumer GPU shared with other jobs; not run from a clean clone, GRU not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept. |
-| A applicability | 2.0 | Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and Lorenz, and the deep reservoir's lead on Mackey-Glass over a GRU is not reliable. |
+| A applicability | 1.5 | Practical message limited to small synthetic sequence tasks: a trained GRU beats small reservoirs on NARMA-10 and Lorenz, and the deep reservoir's lead on Mackey-Glass over a GRU is not reliable. Re-scored on 2026-12-27 from 2.0 to 1.5: version 1 is not replicated and the message is limited to small synthetic sequence tasks, with the deep reservoir's lead on Mackey-Glass not reliable, so the guidance is narrower than in version 1. |
 | C timeliness | 2.5 | Reservoir computing and echo state networks are active but specialised topics; recurrent baselines such as the GRU are well established. |
 
 Search queries: "deep echo state network versus GRU NARMA Mackey-Glass Lorenz forecasting equal tuning budget"; "reservoir computing replication study multiple generated sequences gated recurrent network baseline training budget".
@@ -160,19 +162,18 @@ Search queries: "deep echo state network versus GRU NARMA Mackey-Glass Lorenz fo
 
 ### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-23: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000014 | 0.5 | 3.5 | 2.5 | 3 | 1.25 | 1.5 | 2.0 | 1.93 |
+| E000014-r2 | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.0 | 2.0 | 2.18 |
 | E000015 | 0.5 | 4.0 | 2.5 | 3 | 1.25 | 3.0 | 3.5 | 2.43 |
-| E000016 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.0 | 2.43 |
+| E000016 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 1.0 | 3.0 | 2.20 |
 | E000017 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 3.0 | 2.35 |
 | E000018 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.25 |
-| **E000018-r2 (this)** | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.25 |
+| **E000018-r2 (this)** | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.18 |
 
-- WARN: T: justification text identical to E000014  [+4 more previous experiments]
-- WARN: same six-score vector as E000018: 1.0/3.5/3.0/3/2.0/2.5 (N/E/R/TRL/A/C)
+- WARN: T: justification text identical to E000015  [+3 more previous experiments]
 
 <!-- END:ers-validation -->
 
